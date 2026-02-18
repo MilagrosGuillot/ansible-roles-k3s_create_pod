@@ -1,0 +1,19 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for k3s-pod
+- name: Crear un pod en Kubernetes
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      apiVersion: v1
+      kind: Pod
+      metadata:
+        name: "{{ metadata_name }}"
+        namespace: default
+      spec:
+        containers:
+          - name: "{{container_name}}"
+            image: "{{container_image}}"
+            ports: "{{container_ports}}"
+    kubeconfig: /etc/rancher/k3s/k3s.yaml
+

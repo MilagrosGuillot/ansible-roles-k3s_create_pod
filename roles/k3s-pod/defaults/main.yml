@@ -1,0 +1,9 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for k3s-pod
+metadata_name: pod-de-nginx
+container_name: nginx
+container_image: docker.io/nginx:latest
+#container_port: 80
+container_ports: 
+  - containerPort: 80
